@@ -13,7 +13,10 @@ import type {
   FilterApi,
   FunctionReference,
 } from "convex/server";
+import type * as analytics from "../analytics.js";
+import type * as clustering from "../clustering.js";
 import type * as contacts from "../contacts.js";
+import type * as creditScore from "../creditScore.js";
 import type * as dashboard from "../dashboard.js";
 import type * as email from "../email.js";
 import type * as expenses from "../expenses.js";
@@ -32,7 +35,10 @@ import type * as users from "../users.js";
  * ```
  */
 declare const fullApi: ApiFromModules<{
+  analytics: typeof analytics;
+  clustering: typeof clustering;
   contacts: typeof contacts;
+  creditScore: typeof creditScore;
   dashboard: typeof dashboard;
   email: typeof email;
   expenses: typeof expenses;

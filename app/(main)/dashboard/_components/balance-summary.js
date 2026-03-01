@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowUpCircle, ArrowDownCircle } from "lucide-react";
+import { ArrowUpCircle, ArrowDownCircle, Shield } from "lucide-react";
+import { useQuery } from "convex/react";
+import { api } from "@/convex/_generated/api";
+import { Badge } from "@/components/ui/badge";
 
 export function BalanceSummary({ balances }) {
   if (!balances) return null;
@@ -9,11 +12,26 @@ export function BalanceSummary({ balances }) {
   const hasOwed = oweDetails.youAreOwedBy.length > 0;
   const hasOwing = oweDetails.youOwe.length > 0;
 
+  // Get credit scores for all users we have balances with
+  const allUserIds = [...oweDetails.youAreOwedBy, ...oweDetails.youOwe].map(item => item.userId);
+  const creditScores = useQuery(api.creditScore.getMultipleUserScores, { userIds: allUserIds });
+
+  const getCreditScore = (userId) => {
+    return creditScores?.find(score => score.userId === userId);
+  };
+
+  const getScoreColor = (score) => {
+    if (score >= 80) return "bg-green-100 text-green-800";
+    if (score >= 60) return "bg-blue-100 text-blue-800";
+    if (score >= 40) return "bg-yellow-100 text-yellow-800";
+    return "bg-red-100 text-red-800";
+  };
+
   return (
     <div className="space-y-4">
       {!hasOwed && !hasOwing && (
         <div className="text-center py-6">
-          <p className="text-muted-foreground">You&apos;re all settled up!</p>
+          <p className="text-muted-foreground">You're all settled up!</p>
         </div>
       )}
 
@@ -24,24 +42,37 @@ export function BalanceSummary({ balances }) {
             Owed to you
           </h3>
           <div className="space-y-3">
-            {oweDetails.youAreOwedBy.map((item) => (
-              <Link
-                href={`/person/${item.userId}`}
-                key={item.userId}
-                className="flex items-center justify-between hover:bg-muted p-2 rounded-md transition-colors"
-              >
-                <div className="flex items-center gap-2">
-                  <Avatar className="h-8 w-8">
-                    <AvatarImage src={item.imageUrl} />
-                    <AvatarFallback>{item.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <span className="text-sm">{item.name}</span>
-                </div>
-                <span className="font-medium text-green-600">
-                  ${item.amount.toFixed(2)}
-                </span>
-              </Link>
-            ))}
+            {oweDetails.youAreOwedBy.map((item) => {
+              const creditScore = getCreditScore(item.userId);
+              return (
+                <Link
+                  href={`/person/${item.userId}`}
+                  key={item.userId}
+                  className="flex items-center justify-between hover:bg-muted p-2 rounded-md transition-colors"
+                >
+                  <div className="flex items-center gap-2">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={item.imageUrl} />
+                      <AvatarFallback>{item.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex flex-col">
+                      <span className="text-sm">{item.name}</span>
+                      {creditScore && (
+                        <div className="flex items-center gap-1">
+                          <Shield className="h-3 w-3 text-gray-500" />
+                          <Badge className={`text-xs px-1 py-0 ${getScoreColor(creditScore.creditScore)}`}>
+                            {creditScore.creditScore}
+                          </Badge>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <span className="font-medium text-green-600">
+                    ${item.amount.toFixed(2)}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       )}
@@ -53,24 +84,37 @@ export function BalanceSummary({ balances }) {
             You owe
           </h3>
           <div className="space-y-3">
-            {oweDetails.youOwe.map((item) => (
-              <Link
-                href={`/person/${item.userId}`}
-                key={item.userId}
-                className="flex items-center justify-between hover:bg-muted p-2 rounded-md transition-colors"
-              >
-                <div className="flex items-center gap-2">
-                  <Avatar className="h-8 w-8">
-                    <AvatarImage src={item.imageUrl} />
-                    <AvatarFallback>{item.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <span className="text-sm">{item.name}</span>
-                </div>
-                <span className="font-medium text-red-600">
-                  ${item.amount.toFixed(2)}
-                </span>
-              </Link>
-            ))}
+            {oweDetails.youOwe.map((item) => {
+              const creditScore = getCreditScore(item.userId);
+              return (
+                <Link
+                  href={`/person/${item.userId}`}
+                  key={item.userId}
+                  className="flex items-center justify-between hover:bg-muted p-2 rounded-md transition-colors"
+                >
+                  <div className="flex items-center gap-2">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={item.imageUrl} />
+                      <AvatarFallback>{item.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex flex-col">
+                      <span className="text-sm">{item.name}</span>
+                      {creditScore && (
+                        <div className="flex items-center gap-1">
+                          <Shield className="h-3 w-3 text-gray-500" />
+                          <Badge className={`text-xs px-1 py-0 ${getScoreColor(creditScore.creditScore)}`}>
+                            {creditScore.creditScore}
+                          </Badge>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <span className="font-medium text-red-600">
+                    ${item.amount.toFixed(2)}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       )}

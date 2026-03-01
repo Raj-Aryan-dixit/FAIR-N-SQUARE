@@ -8,7 +8,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation.js";
 import { Authenticated, Unauthenticated } from "convex/react";
 import { Button } from "./ui/button.jsx";
-import { LayoutDashboard } from "lucide-react";
+import { LayoutDashboard, Brain, Shield } from "lucide-react";
 const Header = () => {
 
 const { isLoading } = useStoreUser();
@@ -58,6 +58,20 @@ const path = usePathname();
                   strokeWidth={1}
                 />
                 <span className="tracking-wide">Dashboard</span>
+              </Button>
+            </Link>
+            {/* Clustering Link */}
+            <Link href="/clustering" className="hidden md:inline-flex">
+              <Button variant="outline" className="bg-blue-600 text-white hover:bg-blue-700 border-blue-600">
+                <Brain className="h-4 w-4 mr-2" />
+                Clustering
+              </Button>
+            </Link>
+            {/* Credit Scores Link */}
+            <Link href="/credit-scores" className="hidden md:inline-flex">
+              <Button variant="outline" className="bg-purple-600 text-white hover:bg-purple-700 border-purple-600">
+                <Shield className="h-4 w-4 mr-2" />
+                Scores
               </Button>
             </Link>
             {/* Mobile button */}

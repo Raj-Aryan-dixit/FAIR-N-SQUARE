@@ -16,7 +16,7 @@ export const sendEmail = action({
 
     try {
       const result = await resend.emails.send({
-        from: "Splitr <onboarding@resend.dev>",
+        from: "FairNSquare <noreply@yourdomain.com>", // Change after domain verification
         to: args.to,
         subject: args.subject,
         html: args.html,

@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { PlusCircle, Users, CreditCard, ChevronRight } from "lucide-react";
+import { PlusCircle, Users, CreditCard, ChevronRight, BarChart3 } from "lucide-react";
 import Link from "next/link";
 import { ExpenseSummary } from "./_components/expense-summary";
 import { BalanceSummary } from "./_components/balance-summary";
@@ -59,12 +59,20 @@ export default function Dashboard() {
                 </h1>
                 <p className="text-sm sm:text-base lg:text-lg text-muted-foreground">Welcome back! Here&apos;s your financial overview.</p>
               </div>
-              <Button asChild className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                <Link href="/expenses/new">
-                  <PlusCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-                  Add Expense
-                </Link>
-              </Button>
+              <div className="flex gap-3">
+                <Button asChild className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                  <Link href="/analytics">
+                    <BarChart3 className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                    Analytics
+                  </Link>
+                </Button>
+                <Button asChild className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                  <Link href="/expenses/new">
+                    <PlusCircle className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                    Add Expense
+                  </Link>
+                </Button>
+              </div>
             </div>
 
             {/* Balance overview cards */}
